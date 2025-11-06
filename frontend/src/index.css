@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-900;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  /* Theatre animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(-50px) scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes curtainOpen {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes spotlight {
+    0%, 100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slideIn {
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .animate-curtainOpen {
+    animation: curtainOpen 0.8s ease-out;
+  }
+
+  .animate-spotlight {
+    animation: spotlight 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s infinite;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 215, 0, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 1000px 100%;
+  }
+
+  /* Theatre button styles */
+  .theatre-button {
+    @apply relative overflow-hidden;
+    transition: all 0.3s ease;
+  }
+
+  .theatre-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+  }
+
+  .theatre-button:active {
+    transform: translateY(0);
+  }
+
+  .theatre-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  .theatre-button:hover::before {
+    left: 100%;
+  }
+
+  /* Theatre Table Styles */
+  .ant-table {
+    background: transparent !important;
+    color: #fef3c7 !important;
+  }
+
+  .ant-table-thead > tr > th {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%) !important;
+    color: #fde047 !important;
+    border-bottom: 2px solid #eab308 !important;
+    font-weight: bold !important;
+    font-family: serif !important;
+  }
+
+  .ant-table-tbody > tr {
+    background: rgba(127, 29, 29, 0.3) !important;
+    border-bottom: 1px solid #78350f !important;
+  }
+
+  .ant-table-tbody > tr:hover {
+    background: rgba(153, 27, 27, 0.5) !important;
+  }
+
+  .ant-table-tbody > tr > td {
+    color: #fef3c7 !important;
+    border-bottom: 1px solid #78350f !important;
+  }
+
+  .ant-card {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .ant-card-head {
+    background: transparent !important;
+    border-bottom: 2px solid #eab308 !important;
+    color: #fde047 !important;
+  }
+
+  .ant-card-head-title {
+    color: #fde047 !important;
+    font-weight: bold !important;
+    font-size: 1.25rem !important;
+    font-family: serif !important;
+  }
+
+  .ant-tabs-nav {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.5rem !important;
+    border: 3px solid #eab308 !important;
+  }
+
+  .ant-tabs-tab {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 0.75rem 1.5rem !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .ant-tabs-tab .ant-tabs-tab-btn {
+    color: #ffffff !important;
+  }
+
+  .ant-tabs-tab-active {
+    background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%) !important;
+    border-radius: 0.5rem !important;
+    border: 2px solid #eab308 !important;
+  }
+
+  .ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: #3b82f6 !important;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5) !important;
+  }
+
+  .ant-tabs-tab:hover .ant-tabs-tab-btn {
+    color: #93c5fd !important;
+  }
+
+  .ant-tabs-ink-bar {
+    background: #eab308 !important;
+    height: 3px !important;
+  }
+
+  /* Form inputs on dark background */
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker {
+    background: rgba(17, 24, 39, 0.8) !important;
+    border: 2px solid #eab308 !important;
+    color: #fef3c7 !important;
+  }
+
+  .ant-input::placeholder {
+    color: #9ca3af !important;
+  }
+
+  .ant-select-selection-item {
+    color: #fef3c7 !important;
+  }
+
+  /* Empty state */
+  .ant-empty-description {
+    color: #fde047 !important;
+  }
+}
